@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="אפרת שכטר">
+  <!-- Efrat Shechter: two linked rings, the connection. To change the logo, replace this file (keep the name logo.svg). -->
+  <circle cx="15" cy="20" r="10" fill="none" stroke="#6d1829" stroke-width="4"/>
+  <circle cx="25" cy="20" r="10" fill="none" stroke="#c9a253" stroke-width="4"/>
+  <!-- the wine ring passes over the gold one at the top: the link -->
+  <path d="M19.6 11.1 A10 10 0 0 1 24.6 20" fill="none" stroke="#6d1829" stroke-width="4" stroke-linecap="butt"/>
+</svg>

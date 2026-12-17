@@ -1,0 +1,173 @@
+// The menu and the inquiry forms are the kit's (static/kit/system.js): the nav toggle and form.form.
+
+function showMsg(el, ok, text) {
+  el.textContent = text;
+  el.className = 'newsletter-msg form-msg ' + (ok ? 'ok' : 'err');
+  el.hidden = false;
+}
+
+// Newsletter
+document.querySelectorAll('form.newsletter-form').forEach(function (form) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var box = form.closest('.newsletter');
+    var msg = box.querySelector('.newsletter-msg');
+    fetch('/api/newsletter', { method: 'POST', body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        showMsg(msg, res.ok, res.ok ? box.getAttribute('data-success') : (res.error || 'משהו השתבש.'));
+        if (res.ok) form.reset();
+      });
+  });
+});
+
+// ---------- Cookie consent ----------
+(function () {
+  var NAME = 'es_consent';
+  var MAX_AGE = 60 * 60 * 24 * 182; // ~6 months
+  var bar = document.getElementById('cookie-bar');
+  var dialog = document.getElementById('cookie-dialog');
+  var form = document.getElementById('cookie-form');
+  var gaId = document.body.getAttribute('data-ga');
+
+  function read() {
+    var m = document.cookie.match(/(?:^|;\s*)es_consent=([^;]*)/);
+    if (!m) return null;
+    try { return JSON.parse(decodeURIComponent(m[1])); } catch (e) { return null; }
+  }
+
+  function write(choice) {
+    choice.v = 1;
+    choice.ts = new Date().toISOString().slice(0, 10);
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = NAME + '=' + encodeURIComponent(JSON.stringify(choice)) +
+      '; Max-Age=' + MAX_AGE + '; Path=/; SameSite=Lax' + secure;
+  }
+
+  function loadAnalytics() {
+    if (!gaId || window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
+  }
+
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (/^_ga/.test(name) || name === '_gid') {
+        ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + d;
+        });
+      }
+    });
+  }
+
+  function apply(choice) {
+    write(choice);
+    if (bar) bar.hidden = true;
+    if (dialog && dialog.open) dialog.close();
+    if (choice.analytics) loadAnalytics(); else clearAnalyticsCookies();
+  }
+
+  var current = read();
+  if (current && current.analytics) loadAnalytics();
+  if (!current && bar) bar.hidden = false;
+
+  document.querySelectorAll('[data-cookie-accept]').forEach(function (b) {
+    b.addEventListener('click', function () { apply({ analytics: true }); });
+  });
+  document.querySelectorAll('[data-cookie-necessary]').forEach(function (b) {
+    b.addEventListener('click', function () { apply({ analytics: false }); });
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = read();
+      if (form && form.analytics) form.analytics.checked = !!(c && c.analytics);
+      if (dialog) dialog.showModal();
+    });
+  });
+  var save = document.querySelector('[data-cookie-save]');
+  if (save) save.addEventListener('click', function () {
+    apply({ analytics: !!(form && form.analytics && form.analytics.checked) });
+  });
+})();
+
+// ---------- Accessibility menu ----------
+(function () {
+  var KEY = 'es_a11y';
+  var STEPS = [100, 110, 120, 135, 150];
+  var html = document.documentElement;
+  var toggle = document.getElementById('a11y-toggle');
+  var panel = document.getElementById('a11y-panel');
+  if (!toggle || !panel) return;
+  var fontVal = document.getElementById('a11y-font-val');
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function save(p) {
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+  }
+  var prefs = load();
+  prefs.font = prefs.font || 0;
+  prefs.on = prefs.on || [];
+
+  function render() {
+    if (prefs.font) html.setAttribute('data-font', prefs.font); else html.removeAttribute('data-font');
+    fontVal.textContent = STEPS[prefs.font] + '%';
+    panel.querySelectorAll('[data-a11y]').forEach(function (b) {
+      var k = b.getAttribute('data-a11y');
+      var active = prefs.on.indexOf(k) !== -1;
+      html.classList.toggle('a11y-' + k, active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function open() {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    var first = panel.querySelector('button');
+    if (first) first.focus();
+  }
+  function close(returnFocus) {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () { panel.hidden ? open() : close(false); });
+  panel.querySelector('[data-a11y-close]').addEventListener('click', function () { close(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(true); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+  });
+
+  panel.querySelectorAll('[data-a11y-font]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = parseInt(b.getAttribute('data-a11y-font'), 10);
+      prefs.font = Math.max(0, Math.min(STEPS.length - 1, prefs.font + d));
+      save(prefs); render();
+    });
+  });
+  panel.querySelectorAll('[data-a11y]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-a11y');
+      var i = prefs.on.indexOf(k);
+      if (i === -1) prefs.on.push(k); else prefs.on.splice(i, 1);
+      save(prefs); render();
+    });
+  });
+  panel.querySelector('[data-a11y-reset]').addEventListener('click', function () {
+    prefs = { font: 0, on: [] };
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  });
+
+  render();
+})();
