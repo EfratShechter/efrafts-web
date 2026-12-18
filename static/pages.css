@@ -594,3 +594,22 @@ body.home #insights .newsletter { border-top-color: #e6ddd6; }
 .entry__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
 .entry--media:hover .entry__media img { transform: scale(1.03); }
 .entry__media.is-empty .logo-mark { width: 52px; height: 52px; --logo-a: #b9aca6; --logo-b: #d6cbc4; opacity: .9; }
+
+/* ---------- Phone and tablet: nothing laid over anything ---------- */
+@media (max-width: 1023px) {
+  /* home hero: the whole picture in its frame, the name card under it instead of over the face */
+  .hero--split .hero__media { flex: none; height: auto; min-height: 0; width: min(100%, 420px); overflow: visible; background: none; border-radius: 0; display: grid; gap: 12px; }
+  .hero--split .hero__media > img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 460px; object-fit: cover; object-position: 50% 15%; border-radius: var(--r-lg); background: var(--surface); }
+  .hero--split .hero__media .ly-float { position: static; width: 100%; inset: auto; }
+  /* the accessibility button sits in the header (beside the menu button, or beside the bar's main button), not over the text */
+  .a11y-toggle, .a11y-toggle:hover { top: 6px; transform: none; inset-inline-end: 250px; width: 44px; height: 44px; border-radius: 12px; background: #f8f1f2; color: var(--p-accent, #6d1829); border: 1px solid #eddfe2; }
+  [dir="rtl"] .a11y-toggle { border-radius: 12px; }
+  .a11y-panel { top: 64px; transform: none; inset-inline-end: 12px; width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 76px); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .a11y-toggle, .a11y-toggle:hover { top: 14px; inset-inline-end: 296px; } .a11y-panel { top: 72px; } }
+/* a phone: the bar holds the name, the accessibility button and the menu button; the main action is in the hero and the menu */
+@media (max-width: 639px) {
+  [dir="rtl"] .nav:not(.is-open) .nav__actions { display: none; }
+  [dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: auto; }
+  .a11y-toggle, .a11y-toggle:hover { inset-inline-end: calc(var(--gut, 24px) + 52px); }
+}
