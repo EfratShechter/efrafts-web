@@ -613,3 +613,6 @@ body.home #insights .newsletter { border-top-color: #e6ddd6; }
   [dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: auto; }
   .a11y-toggle, .a11y-toggle:hover { inset-inline-end: calc(var(--gut, 24px) + 52px); }
 }
+
+/* about: no rule under the page head (the client's ask) */
+.page-head.page-head--plain { border-bottom: 0; }
