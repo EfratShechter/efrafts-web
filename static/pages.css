@@ -616,3 +616,20 @@ body.home #insights .newsletter { border-top-color: #e6ddd6; }
 
 /* about: no rule under the page head (the client's ask) */
 .page-head.page-head--plain { border-bottom: 0; }
+
+/* ---------- An insight article: one readable column ---------- */
+.page-head .article-title { max-width: 22ch; }
+.article-sec { padding-top: var(--s-6); }
+.article { max-width: 720px; }
+.article p { font-size: 19px; line-height: 1.8; color: var(--ink-2, #3a3335); margin: 0 0 1.15em; }
+.article .article__lead { font-size: clamp(21px, 1.9vw, 24px); line-height: 1.6; color: var(--ink); margin-bottom: 1.3em; }
+.article h2 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.3; margin: 2.2em 0 .7em; color: var(--ink); }
+.article .article__list { margin: .4em 0 1.6em; }
+.article .article__list li { font-size: 18px; line-height: 1.6; padding: 14px 0; }
+.article .article__close { margin-top: 2.2em; padding-inline-start: 22px; border-inline-start: 2px solid var(--p-accent, #6d1829); font-size: clamp(20px, 1.8vw, 23px); line-height: 1.6; color: var(--p-accent, #6d1829); }
+.article .article__back { margin-top: 3em; font-size: 17px; }
+@media (max-width: 639px) {
+  .article p { font-size: 17px; line-height: 1.75; }
+  .article .article__list li { font-size: 17px; }
+}
+.article .article__pull { margin: 1.4em 0 1.5em; font-size: clamp(21px, 2vw, 25px); line-height: 1.5; color: var(--p-accent, #6d1829); font-weight: 500; }
