@@ -13,6 +13,7 @@ body.inner main > section.op { background: none; border: 0; padding: 0; height: 
 .op h2 { font: 500 clamp(21px, .5vw + 18px, 25px)/1.35 var(--font-display); letter-spacing: 0; margin: 0 0 var(--s-3); }
 .op__two p { max-width: 50ch; text-wrap: pretty; }
 .op ol { margin: 0 0 var(--s-4); padding-inline-start: 1.3em; list-style: decimal; }
-.op li + li { margin-top: 6px; }
+.op li { max-width: 48ch; text-wrap: pretty; }
+.op li + li { margin-top: 12px; }
 .org-page .pc-card { background: #fff; border-color: var(--line-strong); }
 @media (min-width: 860px) { .op__two { grid-template-columns: 1fr 1fr; } }
