@@ -226,3 +226,14 @@ document.querySelectorAll('[data-cmap]').forEach(function (map) {
   window.addEventListener('resize', draw);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 });
+
+// ---------- Organizations: each line of the running text darkens as the reader reaches it ----------
+(function () {
+  var lines = document.querySelectorAll('[data-flow]');
+  if (!lines.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.body.classList.add('has-flow');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('is-read', e.isIntersecting || e.boundingClientRect.top < 0); });
+  }, { rootMargin: '0px 0px -38% 0px' });
+  lines.forEach(function (l) { io.observe(l); });
+})();
