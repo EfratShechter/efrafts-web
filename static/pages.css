@@ -727,3 +727,9 @@ body.inner main > section.org-role { background: #f8f1f2; }
 .org-close p { font: var(--display-weight) clamp(24px, 1.8vw + 12px, 38px)/1.35 var(--font-display); max-width: 30ch; margin: 0 auto; text-align: center; text-wrap: balance; }
 html.a11y-contrast .org-text, html.a11y-contrast .cmap__card > p, html.a11y-contrast .pc-note { color: #000; }
 @media (max-width: 479px) { .org-page .pc-btn { padding-inline: 16px; gap: 6px; font-size: 15px; white-space: nowrap; } }
+
+/* home heading: one flowing sentence, the last words in a warm rose */
+body.home .hero h1.hero-soft { font-size: clamp(31px, 2.2vw + 17px, 46px); line-height: 1.22; letter-spacing: -.01em; }
+.page-head.org-head .display.hero-soft { font-size: clamp(29px, 2vw + 16px, 42px); line-height: 1.28; letter-spacing: -.01em; max-width: 32ch; text-wrap: balance; }
+.hero-soft__end { display: block; color: #9c4458; }
+html.a11y-contrast .hero-soft__end { color: #000; }
