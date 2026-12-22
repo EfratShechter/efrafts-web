@@ -1,43 +1,17 @@
-/* The organizations page: one running text. Only this page loads this file. */
-.org-page main { background: linear-gradient(#f7ecee 0, #f7ecee 620px, #faf4f1 1500px, var(--bg) 3000px); }
-.og-hero { display: grid; }
-.og-hero__text { padding: var(--s-6) var(--gut) var(--s-7); }
-.og-hero h1 { font: var(--display-weight) clamp(32px, 2.1vw + 16px, 52px)/1.2 var(--font-display); letter-spacing: -.01em; margin: var(--s-5) 0 0; text-wrap: balance; }
-.og-hero__photo { overflow: hidden; min-height: 260px; position: relative; }
-.og-hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 60%; animation: og-in 1.4s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes og-in { from { transform: scale(1.06); } }
-
-/* the still part keeps its place while the lines beside it go by */
-body.inner main > section.og-flow, body.inner main > section.og-end { background: none; border: 0; padding: 0; height: auto; min-height: 0; overflow: visible; display: block; }
-.og-flow__in, .og-end { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
-.og-flow__still { font: var(--display-weight) clamp(20px, 1.6vw + 14px, 38px)/1.36 var(--font-display); letter-spacing: -.01em; margin: 0; position: sticky; top: var(--og-top, 56px); z-index: 1; }
-.og-flow__still span { display: block; }
-.og-flow__moves p, .og-end p { font: var(--display-weight) clamp(28px, 2vw + 16px, 48px)/1.26 var(--font-display); letter-spacing: -.01em; margin: 0; text-wrap: balance; transition: color 500ms; }
-.og-flow__moves b { font-weight: 500; color: #9c4458; }
-.og-flow__moves p + p { margin-top: clamp(56px, 11vh, 120px); }
-.has-flow [data-flow]:not(.is-read) { color: #94888a; }
-
-/* phones and tablets: the still part waits under the header, the lines pass below it */
-@media (max-width: 1023px) {
-  .og-flow__still { padding-block: var(--s-4); margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); background: #f9f0f0; box-shadow: 0 14px 18px -8px #f9f0f0; }
-  .org-page main { background: #f9f0f0; }
-  .og-flow__moves p + p { margin-top: 52px; }
-  .og-flow__still span { display: inline; }
-  .og-flow__moves { padding-block: var(--s-7) 88px; }
-  .og-flow { padding-top: var(--s-6) !important; }
-}
-.og-end p { color: #9c4458; font-size: clamp(32px, 2.8vw + 16px, 60px); padding-block: var(--s-6) var(--s-8); max-width: 20ch; }
-.has-flow .og-end p:not(.is-read) { color: #c79aa4; }
-
-@media (min-width: 640px) { .og-hero__photo { min-height: 380px; } .og-flow__still { --og-top: 70px; } }
-@media (min-width: 1024px) {
-  .og-hero { grid-template-columns: 1fr 1fr; min-height: 520px; }
-  .og-hero__text { display: flex; flex-direction: column; padding-block: var(--s-6) var(--s-8); padding-inline: max(var(--gut), calc(100% - var(--container) / 2)) var(--s-8); }
-  .og-hero h1 { margin-block: auto; }
-  .og-flow__in { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--s-9); padding-top: 128px; }
-  .og-flow__still { align-self: start; top: 34vh; }
-  .og-flow__moves { padding-block: 0 8vh; }
-  .og-end { padding-top: 72px !important; }
-}
-@media (prefers-reduced-motion: reduce) { .og-hero__photo img { animation: none; } .og-flow__moves p, .og-end p { transition: none; } }
-html.a11y-contrast .has-flow [data-flow], html.a11y-contrast .og-flow__moves b { color: #000; }
+/* The organizations page: plain and to the point. Only this page loads this file. */
+.org-page { --surface: #f4f4f3; }
+body.inner main > section.op { background: none; border: 0; padding: 0; height: auto; min-height: 0; display: block; }
+.op__in { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; padding-block: var(--s-6) var(--s-7); }
+.op h1 { font: var(--display-weight) clamp(30px, 1.9vw + 16px, 46px)/1.22 var(--font-display); letter-spacing: -.01em; margin: var(--s-6) 0 var(--s-5); max-width: 30ch; text-wrap: balance; }
+.op p, .op li { font-size: 18px; line-height: 1.65; color: var(--ink); margin: 0; }
+.op .op__lead { font-size: clamp(19px, .4vw + 17px, 22px); line-height: 1.6; max-width: 58ch; text-wrap: pretty; white-space: pre-line; }
+.op .op__lead + .op__lead { margin-top: var(--s-4); }
+.op .pc-btn { margin-top: var(--s-6); }
+.op .crumbs { font-size: 14px; color: var(--muted); }
+.op__two { display: grid; gap: var(--s-7) var(--s-9); margin-top: 64px; }
+.op h2 { font: 500 clamp(21px, .5vw + 18px, 25px)/1.35 var(--font-display); letter-spacing: 0; margin: 0 0 var(--s-3); }
+.op__two p { max-width: 50ch; text-wrap: pretty; }
+.op ol { margin: 0 0 var(--s-4); padding-inline-start: 1.3em; list-style: decimal; }
+.op li + li { margin-top: 6px; }
+.org-page .pc-card { background: #fff; border-color: var(--line-strong); }
+@media (min-width: 860px) { .op__two { grid-template-columns: 1fr 1fr; } }
