@@ -1,19 +1,46 @@
-/* The organizations page: plain and to the point. Only this page loads this file. */
-.org-page { --surface: #f4f4f3; }
+/* The organizations page: clean white, dark text, no wine colour until the invitation at the end. Only this page loads this file. */
+:root { --p-bg: #ffffff; --p-surface: #f5f5f5; }
+.org-page .nav__bar .btn--primary { display: none; } /* the invitation waits for the end of the page */
+.org-page .a11y-toggle { background: #3a3a3a; }
+@media (max-width: 1023px) { body.org-page .a11y-toggle { background: #f5f5f5; color: #1f1a1b; border-color: #e2e2e2; inset-inline-end: calc(var(--gut, 24px) + 52px); } }
 body.inner main > section.op { background: none; border: 0; padding: 0; height: auto; min-height: 0; display: block; }
-.op__in { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; padding-block: var(--s-6) var(--s-7); }
-.op h1 { font: var(--display-weight) clamp(30px, 1.9vw + 16px, 46px)/1.22 var(--font-display); letter-spacing: -.01em; margin: var(--s-6) 0 var(--s-5); max-width: 30ch; text-wrap: balance; }
-.op p, .op li { font-size: 18px; line-height: 1.65; color: var(--ink); margin: 0; }
-.op .op__lead { font-size: clamp(19px, .4vw + 17px, 22px); line-height: 1.6; max-width: 58ch; text-wrap: pretty; white-space: pre-line; }
-.op .op__sub { font: var(--display-weight) clamp(22px, .9vw + 16px, 29px)/1.4 var(--font-display); max-width: 44ch; margin-bottom: var(--s-6); text-wrap: balance; }
-.op .op__lead + .op__lead { margin-top: var(--s-4); }
-.op .pc-btn { margin-top: var(--s-6); }
+body.inner main > section > .op__in { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; padding-block: clamp(26px, 3vw, 40px); }
+.op p, .op li { font-size: 17px; line-height: 1.65; color: var(--ink); margin: 0; text-wrap: pretty; }
+.op ul { list-style: none; margin: 0; padding: 0; }
 .op .crumbs { font-size: 14px; color: var(--muted); }
-.op__two { display: grid; gap: var(--s-7) var(--s-9); margin-top: 64px; }
-.op h2 { font: 500 clamp(21px, .5vw + 18px, 25px)/1.35 var(--font-display); letter-spacing: 0; margin: 0 0 var(--s-3); }
-.op__two p { max-width: 50ch; text-wrap: pretty; }
-.op ol { margin: 0 0 var(--s-4); padding-inline-start: 1.3em; list-style: decimal; }
-.op li { max-width: 48ch; text-wrap: pretty; }
-.op li + li { margin-top: 12px; }
-.org-page .pc-card { background: #fff; border-color: var(--line-strong); }
-@media (min-width: 860px) { .op__two { grid-template-columns: 1fr 1fr; } }
+.op h2 { font: 500 clamp(23px, .6vw + 18px, 27px)/1.3 var(--font-display); letter-spacing: -.005em; margin: 0 0 var(--s-5); }
+.op h3 { font: 500 19px/1.4 var(--font-display); letter-spacing: 0; margin: 0 0 var(--s-2); text-wrap: pretty; }
+
+/* one sentence in three lines: quiet, strong, quiet */
+.op h1 { margin: clamp(24px, 3vw, 44px) 0 var(--s-6); font: var(--display-weight) clamp(22px, 1.4vw + 16px, 34px)/1.3 var(--font-display); letter-spacing: -.01em; }
+.op h1 span, .op h1 strong { display: block; }
+.op h1 span { color: #5c5c5c; }
+.op h1 strong { font-weight: 500; font-size: clamp(34px, 3.6vw + 16px, 64px); line-height: 1.12; letter-spacing: -.025em; margin-block: .1em .14em; text-wrap: balance; }
+.op .op__sub { font: 600 clamp(18px, .3vw + 17px, 21px)/1.5 var(--font-display); margin-bottom: var(--s-6); }
+.op-row { display: grid; gap: var(--s-5); }
+.op-row p { max-width: 54ch; }
+.op-open .op-row p + p { font-weight: 600; }
+
+.op-ask ul { display: grid; gap: var(--s-4); margin-bottom: var(--s-5); }
+.op-ask li { background: #f5f5f5; border-radius: var(--r-lg); padding: clamp(20px, 2vw, 28px); }
+.op-ask li p { font-size: 16px; color: #555; }
+
+.op-here .op__in > p { max-width: 64ch; }
+.op-here ul { display: grid; gap: 0; margin-top: var(--s-5); }
+.op-here li { font-weight: 500; border-top: 1px solid var(--line-strong); padding-block: var(--s-3); }
+
+.org-page .pc-card { background: #f5f5f5; border: 0; align-items: center; }
+.org-page .pc-stand { width: 180px; }
+.org-page .pc-text h2 { font-size: clamp(22px, .6vw + 18px, 27px); line-height: 1.3; }
+.org-page .pc-plinth { background: #f5f5f5; }
+.org-page .pc-plinth__wave .fill { fill: #f5f5f5; }
+.org-page #contact .h2 { font-size: clamp(24px, 1vw + 18px, 32px); }
+.org-page #contact .lede { font-size: 17px; }
+
+@media (min-width: 800px) {
+  .op-row { grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+  .op-ask ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .op-here ul { grid-template-columns: 1.15fr .75fr 1fr 1.25fr; column-gap: var(--s-5); }
+  .op-here li { padding-top: var(--s-4); }
+}
+html.a11y-contrast .op p, html.a11y-contrast .op li, html.a11y-contrast .op h1 span { color: #000; }
