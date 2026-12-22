@@ -722,5 +722,8 @@ body.inner main > section > .wrap.org-bring { grid-template-columns: 1fr 1fr; al
 @media (max-width: 1023px) { body.inner main > section > .wrap.org-bring { grid-template-columns: 1fr; } }
 @media (max-width: 1023px) { body.inner main > section > .wrap.org-intro { grid-template-columns: 1fr; } }
 @media (max-width: 639px) { .org-sec-head { margin-bottom: var(--s-5); } }
+body.inner main > section.org-role { background: #f8f1f2; }
+.org-role__main { font: var(--display-weight) clamp(22px, 1.2vw + 12px, 29px)/1.4 var(--font-display); color: var(--accent); margin: 0; text-wrap: pretty; }
+.org-close p { font: var(--display-weight) clamp(24px, 1.8vw + 12px, 38px)/1.35 var(--font-display); max-width: 30ch; margin: 0 auto; text-align: center; text-wrap: balance; }
 html.a11y-contrast .org-text, html.a11y-contrast .cmap__card > p, html.a11y-contrast .pc-note { color: #000; }
 @media (max-width: 479px) { .org-page .pc-btn { padding-inline: 16px; gap: 6px; font-size: 15px; white-space: nowrap; } }
