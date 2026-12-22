@@ -171,3 +171,58 @@ document.querySelectorAll('form.newsletter-form').forEach(function (form) {
 
   render();
 })();
+
+// ---------- Organizations: the lines between the four fields and what they affect ----------
+document.querySelectorAll('[data-cmap]').forEach(function (map) {
+  var svg = map.querySelector('.cmap__lines');
+  var cards = Array.prototype.slice.call(map.querySelectorAll('.cmap__card'));
+  var nodes = Array.prototype.slice.call(map.querySelectorAll('.cmap__hub li'));
+  var links = [];
+  cards.forEach(function (card) {
+    card.getAttribute('data-to').trim().split(/\s+/).forEach(function (n) {
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      svg.appendChild(path);
+      links.push({ card: card, node: nodes[+n], path: path });
+    });
+  });
+  nodes.forEach(function (node) {
+    if (links.filter(function (l) { return l.node === node; }).length > 1) node.classList.add('is-shared');
+  });
+  map.classList.add('is-drawn');
+
+  function draw() {
+    var box = map.getBoundingClientRect();
+    if (!nodes[0].offsetParent) return; // the narrow layout has no lines
+    cards.forEach(function (card) {
+      var c = card.getBoundingClientRect();
+      var own = links.filter(function (l) { return l.card === card; });
+      own.forEach(function (l, i) {
+        var n = l.node.getBoundingClientRect();
+        var right = c.left > n.left;
+        var x1 = (right ? c.left : c.right) - box.left;
+        var x2 = (right ? n.right : n.left) - box.left;
+        var y1 = c.top - box.top + c.height / 2 + (i - (own.length - 1) / 2) * 16;
+        var y2 = n.top - box.top + n.height / 2;
+        var mid = (x1 + x2) / 2;
+        l.path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mid + ',' + y1 + ' ' + mid + ',' + y2 + ' ' + x2 + ',' + y2);
+      });
+    });
+  }
+  function light(el) {
+    [].concat(cards, nodes, links.map(function (l) { return l.path; })).forEach(function (x) { x.classList.remove('is-on'); });
+    map.classList.toggle('has-on', !!el);
+    if (!el) return;
+    el.classList.add('is-on');
+    links.forEach(function (l) {
+      if (l.card === el || l.node === el) [l.card, l.node, l.path].forEach(function (x) { x.classList.add('is-on'); });
+    });
+  }
+  cards.concat(nodes).forEach(function (el) {
+    el.addEventListener('mouseenter', function () { light(el); });
+    el.addEventListener('mouseleave', function () { light(null); });
+  });
+  draw();
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(map);
+  window.addEventListener('resize', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+});
