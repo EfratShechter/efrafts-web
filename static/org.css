@@ -75,6 +75,13 @@ body.inner main > section.op-ask > .op__in { padding-bottom: clamp(52px, 5.5vw, 
 @media (min-width: 800px) {
   .op-ask ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* how we work together: plain rows, the heading beside its explanation */
+.op-terms ul li { border-top: 1px solid #e2e2e2; padding-block: var(--s-5); display: grid; gap: var(--s-1) 48px; }
+.op-terms h3 { margin: 0; }
+.op-terms ul li p { max-width: 68ch; }
+@media (min-width: 800px) { .op-terms ul li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+body.inner main > section.op-terms > .op__in { padding-block: 0 clamp(44px, 5vw, 68px); }
+
 @media (min-width: 1200px) { /* each of these two sentences on one line */
   .op-open p.op__challenge, .op__say p.op__line { max-width: none; white-space: nowrap; }
   html[data-font] .op-open p.op__challenge, html[data-font] .op__say p.op__line { white-space: normal; } /* enlarged text may wrap */
