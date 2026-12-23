@@ -786,3 +786,9 @@ html.a11y-contrast .hero-soft__end { color: #000; }
   body.home #insights .section-head > p:last-child { max-width: none; white-space: nowrap; }
   html[data-font] body.home #insights .section-head > p:last-child { white-space: normal; } /* enlarged text may wrap */
 }
+
+/* ---------- The home headline: two lines, the coloured words close the second one ---------- */
+body.home .hero h1.hero-soft { white-space: nowrap; }
+body.home .hero-soft__end { display: inline; }
+@media (max-width: 479px) { body.home .hero h1.hero-soft { font-size: min(7.2vw, 31px); } }
+html[data-font] body.home .hero h1.hero-soft { white-space: normal; } /* enlarged text may wrap */
