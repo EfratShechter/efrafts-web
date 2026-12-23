@@ -77,7 +77,7 @@ body.inner main > section.op-ask > .op__in { padding-bottom: clamp(52px, 5.5vw, 
 }
 @media (min-width: 1200px) { /* each sentence on its own line */
   .op-open p.op__challenge, .op__say p.op__line { max-width: none; white-space: nowrap; }
-  .op__line span { display: block; }
+  .op__line span, .op__challenge span { display: block; }
   html[data-font] .op-open p.op__challenge, html[data-font] .op__say p.op__line { white-space: normal; } /* enlarged text may wrap */
 }
 html.a11y-contrast .op .op-word p, html.a11y-contrast .op p, html.a11y-contrast .op li { color: #000; }

@@ -6,6 +6,30 @@ function showMsg(el, ok, text) {
   el.hidden = false;
 }
 
+// The top menu on a computer: a click on the word opens its panel; another click, a click outside or Escape closes it.
+// On a phone the kit's own sheet does this.
+(function () {
+  var wide = window.matchMedia('(min-width: 1024px)');
+  var item = document.querySelector('.nav__links .nav__item:has(> .nav__menu)');
+  if (!item) return;
+  var word = item.querySelector('.nav__link');
+  function set(open) {
+    item.classList.toggle('is-drop', open);
+    if (wide.matches) word.setAttribute('aria-expanded', String(open)); else word.removeAttribute('aria-expanded');
+  }
+  set(false);
+  word.addEventListener('click', function (e) {
+    if (!wide.matches) return;
+    e.preventDefault();
+    set(!item.classList.contains('is-drop'));
+  });
+  document.addEventListener('click', function (e) { if (!item.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  item.addEventListener('focusout', function (e) { if (e.relatedTarget && !item.contains(e.relatedTarget)) set(false); });
+  item.querySelector('.nav__menu').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  wide.addEventListener('change', function () { set(false); });
+})();
+
 // Newsletter
 document.querySelectorAll('form.newsletter-form').forEach(function (form) {
   form.addEventListener('submit', function (e) {

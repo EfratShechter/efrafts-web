@@ -766,3 +766,11 @@ html.a11y-contrast .hero-soft__end { color: #000; }
   .closing__cta .section-head p.t-lead { max-width: none; white-space: nowrap; }
   html[data-font] .closing__cta .section-head p.t-lead { white-space: normal; } /* enlarged text may wrap */
 }
+
+/* ---------- The top menu on a computer: the panel opens on a click only, never when the pointer passes over it (site.js) ---------- */
+@media (min-width: 1024px) {
+  html .nav .nav__item:not(.is-drop) > .nav__menu { opacity: 0 !important; visibility: hidden !important; }
+  html .nav .nav__item.is-drop > .nav__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s !important; }
+  html .nav .nav__item:not(.is-drop) > .nav__link .chev { transform: none; }
+  html .nav .nav__item.is-drop > .nav__link .chev { transform: rotate(180deg); }
+}
