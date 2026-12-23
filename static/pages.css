@@ -789,6 +789,6 @@ html.a11y-contrast .hero-soft__end { color: #000; }
 
 /* ---------- The home headline: two lines, the coloured words close the second one ---------- */
 body.home .hero h1.hero-soft { white-space: nowrap; }
-body.home .hero-soft__end { display: inline; }
+body.home .hero-soft__end { display: inline; margin-inline-start: .14em; } /* a wider space before the coloured words */
 @media (max-width: 479px) { body.home .hero h1.hero-soft { font-size: min(7.2vw, 31px); } }
 html[data-font] body.home .hero h1.hero-soft { white-space: normal; } /* enlarged text may wrap */
