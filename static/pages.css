@@ -752,3 +752,9 @@ html.a11y-contrast .hero-soft__end { color: #000; }
   .aud-card .aud-card__media { width: 80px; height: 80px; }
   .aud-card__tag { font-size: 11px; letter-spacing: .06em; }
 }
+
+/* ---------- The general inquiry form: the topic and the name take the whole width, so their text shows in full ---------- */
+.form-card .form > .field:has([name="topic"]), .form-card .form > .field:has([name="name"]) { grid-column: 1 / -1; }
+.form-card .form { align-items: start; }
+.form-card .form > .field { align-content: start; }
+@media (max-width: 480px), (min-width: 861px) and (max-width: 1023px) { .form-card .form [name="name"]::placeholder { font-size: 13.5px; letter-spacing: -.01em; } }
