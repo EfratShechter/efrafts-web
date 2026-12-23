@@ -67,6 +67,9 @@
 </script>
 
 <style>
+  /* the line above the three cards: a small label, not a big heading */
+  #audiences .section-head h2.aud-small { font: 500 var(--t-lead)/1.5 var(--font-text); letter-spacing: 0.01em; }
+  #audiences .section-head:has(.aud-small) { margin-bottom: var(--s-5); }
   /* 1024 to 1279: the rows beside the hub and the three insight cards set a step smaller, so each section keeps to one screen */
   @media (min-width: 1024px) and (max-width: 1279px) {
     #audiences .aud-rows .rows__name { font-size: var(--t-card); }
@@ -174,7 +177,7 @@
     <div class="wrap">
       <div class="section-head">
         
-        <h2 id="audiences-h">שלושה מעגלי פעילות</h2>
+        <h2 id="audiences-h" class="aud-small">שלושה מעגלי פעילות</h2>
         
       </div>
       <div class="aud">
