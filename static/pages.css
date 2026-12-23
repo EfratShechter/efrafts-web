@@ -260,6 +260,8 @@ html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animati
 .newsletter .nl-label { display: block; font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); }
 .inline-form { align-items: end; flex-wrap: wrap; }
 .inline-form .nl-field { display: grid; }
+.newsletter .inline-form input { min-width: 0; width: 230px; }
+@media (max-width: 760px) { .newsletter .inline-form { align-items: stretch; } .newsletter .inline-form input { width: 100%; } }
 /* the smallest phones (420 and under): the bar holds the name and the menu button; the main action is in the hero and the sheet */
 @media (max-width: 420px) {
   [dir="rtl"] .nav:not(.is-open) .nav__actions { display: none; }

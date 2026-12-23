@@ -17,7 +17,8 @@ document.querySelectorAll('form.newsletter-form').forEach(function (form) {
       .then(function (res) {
         showMsg(msg, res.ok, res.ok ? box.getAttribute('data-success') : (res.error || 'משהו השתבש.'));
         if (res.ok) form.reset();
-      });
+      })
+      .catch(function () { showMsg(msg, false, 'ההרשמה לא נשלחה. הפרטים נשמרו כאן, נסו שוב.'); });
   });
 });
 

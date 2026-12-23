@@ -48,7 +48,7 @@
   --ly-scale: 1.04;
 }
 </style>
-<link rel="stylesheet" href="/efrafts-web/static/pages.css?v=63">
+<link rel="stylesheet" href="/efrafts-web/static/pages.css?v=64">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -160,7 +160,7 @@
         <p class="hero__lead"><span class="hero__sub">מחברת בין ארגונים, פתרונות ואנשים.</span> פלטפורמה מקצועית לייעוץ וליווי, הנשענת על היכרות עמוקה עם אתגרים ארגוניים, אנשים וטכנולוגיה.<br>מתוך הבנת ההקשר הייחודי והצרכים של כל ארגון או מנהל, נכוון לפתרונות המדויקים ביותר עבורך, שיביאו ערך ממשי.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/efrafts-web/contact">בואו נדייק את הצורך<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#audiences">למי השירות מיועד</a>
+          
         </div>
       </div>
       <div class="hero__media span-4 start-9">
@@ -381,7 +381,11 @@
   </div>
   <form class="newsletter-form inline-form" method="post" action="/efrafts-web/api/newsletter">
     <div class="nl-field">
-      <label class="nl-label" for="nl-email">הכניסו כתובת דוא״ל</label>
+      <label class="nl-label" for="nl-name">שם מלא</label>
+      <input id="nl-name" name="name" type="text" required maxlength="120" autocomplete="name">
+    </div>
+    <div class="nl-field">
+      <label class="nl-label" for="nl-email">כתובת דוא״ל</label>
       <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email">
     </div>
     <button class="btn btn--secondary" type="submit">להרשמה</button>
@@ -537,6 +541,6 @@
 <script type="module" src="/efrafts-web/static/kit/layout/layout.js"></script>
 
 
-<script src="/efrafts-web/static/site.js?v=12"></script>
+<script src="/efrafts-web/static/site.js?v=13"></script>
 </body>
 </html>

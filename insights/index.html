@@ -48,7 +48,7 @@
   --ly-scale: 1.04;
 }
 </style>
-<link rel="stylesheet" href="/efrafts-web/static/pages.css?v=63">
+<link rel="stylesheet" href="/efrafts-web/static/pages.css?v=64">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 
 <script>
@@ -165,7 +165,11 @@
   </div>
   <form class="newsletter-form inline-form" method="post" action="/efrafts-web/api/newsletter">
     <div class="nl-field">
-      <label class="nl-label" for="nl-email">הכניסו כתובת דוא״ל</label>
+      <label class="nl-label" for="nl-name">שם מלא</label>
+      <input id="nl-name" name="name" type="text" required maxlength="120" autocomplete="name">
+    </div>
+    <div class="nl-field">
+      <label class="nl-label" for="nl-email">כתובת דוא״ל</label>
       <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email">
     </div>
     <button class="btn btn--secondary" type="submit">להרשמה</button>
@@ -320,6 +324,6 @@
 <script type="module" src="/efrafts-web/static/kit/motion/motion.js"></script>
 <script type="module" src="/efrafts-web/static/kit/layout/layout.js"></script>
 
-<script src="/efrafts-web/static/site.js?v=12"></script>
+<script src="/efrafts-web/static/site.js?v=13"></script>
 </body>
 </html>
