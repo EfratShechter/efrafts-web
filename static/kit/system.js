@@ -296,6 +296,9 @@ function forms() {
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
+        // Google's script answers 200 even when it turns an inquiry down: thank only for a real {"ok": true}
+        const answer = await res.json();
+        if (answer.ok !== true) throw new Error(answer.error || 'not saved');
         clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
       } catch {
         clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');

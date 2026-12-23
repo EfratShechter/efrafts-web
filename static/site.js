@@ -172,6 +172,32 @@ document.querySelectorAll('form.newsletter-form').forEach(function (form) {
   render();
 })();
 
+// ---------- Organizations: the fields beside the heading, one at a time, once through ----------
+document.querySelectorAll('.op-word__now').forEach(function (el) {
+  var words = el.getAttribute('data-words').split('|');
+  var i = 0, over = false;
+  function still() {
+    return document.documentElement.classList.contains('a11y-still') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function finish() { el.textContent = words[words.length - 1]; el.classList.remove('is-off'); clearInterval(timer); }
+  var box = el.closest('.op-word');
+  box.addEventListener('mouseenter', function () { over = true; }); // the pointer on it holds the word
+  box.addEventListener('mouseleave', function () { over = false; });
+  var timer = setInterval(function () {
+    if (still()) { finish(); return; }
+    if (over || document.hidden) return;
+    el.classList.add('is-off');
+    setTimeout(function () {
+      i += 1;
+      if (i >= words.length - 1) { finish(); return; }
+      el.textContent = words[i];
+      el.classList.remove('is-off');
+    }, 900);
+  }, 3800);
+  if (still()) finish();
+});
+
 // ---------- Organizations: the lines between the four fields and what they affect ----------
 document.querySelectorAll('[data-cmap]').forEach(function (map) {
   var svg = map.querySelector('.cmap__lines');
