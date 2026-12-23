@@ -774,3 +774,15 @@ html.a11y-contrast .hero-soft__end { color: #000; }
   html .nav .nav__item:not(.is-drop) > .nav__link .chev { transform: none; }
   html .nav .nav__item.is-drop > .nav__link .chev { transform: rotate(180deg); }
 }
+
+/* ---------- The suppliers: the introduction under the heading (the suppliers page), its first line on the home page ---------- */
+.cur-intro { display: grid; gap: var(--s-3); max-width: 46em; font-size: var(--t-lead); line-height: 1.6; color: var(--muted); }
+.cur-intro p { margin: 0; }
+.page-head > .wrap > .cur-intro { padding-bottom: var(--s-6); }
+@media (min-width: 1024px) { .page-head:has(.cur-intro) .display { max-width: 22ch; text-wrap: wrap; } } /* "people of profession" stays on one line */
+.cur-intro p:first-child { color: var(--ink); font-weight: 500; }
+/* the line under the insights heading on the home page: on one line */
+@media (min-width: 1100px) {
+  body.home #insights .section-head > p:last-child { max-width: none; white-space: nowrap; }
+  html[data-font] body.home #insights .section-head > p:last-child { white-space: normal; } /* enlarged text may wrap */
+}
