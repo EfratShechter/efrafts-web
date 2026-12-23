@@ -733,3 +733,22 @@ body.home .hero h1.hero-soft { font-size: clamp(31px, 2.2vw + 17px, 46px); line-
 .page-head.org-head .display.hero-soft { font-size: clamp(29px, 2vw + 16px, 42px); line-height: 1.28; letter-spacing: -.01em; max-width: 32ch; text-wrap: balance; }
 .hero-soft__end { display: block; color: #9c4458; }
 html.a11y-contrast .hero-soft__end { color: #000; }
+
+/* ---------- Home: the three cards with a small picture beside the words (the hero above already holds a big one) ---------- */
+.aud-card { display: grid; grid-template-columns: minmax(0, 1fr) 112px; grid-template-rows: auto auto 1fr auto; column-gap: var(--s-4); row-gap: var(--s-1); min-height: 0; padding: var(--s-5); }
+.aud-card > :not(.aud-card__media):not(.aud-card__node) { margin-inline: 0; grid-column: 1; }
+.aud-card .aud-card__media { grid-column: 2; grid-row: 1 / 4; align-self: start; width: 112px; height: 112px; margin: 0; }
+.aud-card h3 { margin-top: var(--s-1); font-size: clamp(22px, .5vw + 18px, 26px); line-height: 1.2; text-wrap: balance; }
+.aud-card__short { font-size: 17px; }
+.aud-card > .aud-card__cta:not(.aud-card__media):not(.aud-card__node) { grid-column: 1 / -1; margin-top: var(--s-4); padding-top: var(--s-3); padding-bottom: 0; }
+.aud-card__cta .aud-card__go { flex: none; }
+@media (max-width: 639px) {
+  .aud-card { grid-template-columns: minmax(0, 1fr) 88px; }
+  .aud-card .aud-card__media { width: 88px; height: 88px; }
+  .aud-card__short { font-size: 16px; }
+}
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .aud-card { grid-template-columns: minmax(0, 1fr) 80px; column-gap: var(--s-3); }
+  .aud-card .aud-card__media { width: 80px; height: 80px; }
+  .aud-card__tag { font-size: 11px; letter-spacing: .06em; }
+}
