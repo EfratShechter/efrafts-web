@@ -758,3 +758,9 @@ html.a11y-contrast .hero-soft__end { color: #000; }
 .form-card .form { align-items: start; }
 .form-card .form > .field { align-content: start; }
 @media (max-width: 480px), (min-width: 861px) and (max-width: 1023px) { .form-card .form [name="name"]::placeholder { font-size: 13.5px; letter-spacing: -.01em; } }
+
+/* ---------- The invitation at the bottom: its sentence on one line wherever the screen is wide enough ---------- */
+@media (min-width: 1100px) {
+  .closing__cta .section-head p.t-lead { max-width: none; white-space: nowrap; }
+  html[data-font] .closing__cta .section-head p.t-lead { white-space: normal; } /* enlarged text may wrap */
+}
